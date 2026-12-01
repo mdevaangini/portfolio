@@ -2,6 +2,8 @@
 // ABOUT THIS FILE: seed.ts
 // Fills the projects, experience and skills tables with my CV data. Run: `npm run seed`.
 // WRITE flow, run once by me: seed.ts → Prisma → Postgres. Safe to re-run (clears first).
+// SAFETY: it only runs against a LOCAL database (localhost). The live database (Neon)
+// is edited in the admin; seeding it would wipe those edits, so it refuses.
 // ──────────────────────────────────────────────────────────────────────
 
 /**
@@ -13,7 +15,9 @@
  * so I never get duplicates. It does NOT touch the messages table
  * (those are real messages from visitors).
  */
+import { databaseUrl } from "../src/config/database.js";
 import { prisma } from "../src/db/prisma.js";
+import { databaseHost, isLocalDatabase } from "../src/lib/local-database.js";
 
 // ── Projects (copied from my local database, 2026-10-25) ─────────────────
 const projects = [
@@ -99,6 +103,14 @@ const skillGroups = [
 ];
 
 async function main() {
+  // 0. SAFETY FIRST: refuse to clear anything that isn't my local database.
+  if (!isLocalDatabase(databaseUrl)) {
+    throw new Error(
+      `Refusing to seed "${databaseHost(databaseUrl)}": the seed CLEARS tables and only runs on a local database (localhost). ` +
+        "Edit live data in the admin instead.",
+    );
+  }
+
   // 1. Clear old data. Deleting the groups also deletes their skills (onDelete: Cascade).
   await prisma.project.deleteMany();
   await prisma.experience.deleteMany();

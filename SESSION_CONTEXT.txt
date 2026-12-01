@@ -1051,3 +1051,19 @@ optional "last updated". RULE to document: once edited live, NEVER run the
 seed against Neon (it clears the tables). Admin nav: Posts · Comments ·
 Messages · Portfolio. Process: decisions → design doc → small steps.
 
+ADMIN CONTENT EDITOR (started 2026-12-01). Her picks (all mine) EXCEPT
+ordering: DRAG AND DROP with Angular CDK (she wants to learn it) + small
+↑/↓ buttons as the keyboard alternative. Messages: list + read/unread
+(read_at) + badge. Projects: soft delete (deleted_at); skills: real delete
+after the dialog. Image URL only. Seed refuses non-local databases.
+Reorder API = PUT …/order { ids } → display_order 0..n in one transaction.
+Design: docs/19-admin-content-editor-design.md. Plan: E1 seed guard → E2
+messages API + read_at → E3 messages page + badge → E4 skills API → E5
+skills page (CDK drag & drop) → E6 projects API + deleted_at → E7 projects
+page → E8 live + docs. She'll need: npm install @angular/cdk (web/) at E5.
+E1 WRITTEN [tsc OK; UNCONFIRMED]: src/lib/local-database.ts
+(isLocalDatabase: hostname in localhost/127.0.0.1/::1; databaseHost for the
+message, never the password); prisma/seed.ts step 0 throws before any
+delete if not local; tests/local-database.test.ts (3) → api npm test 64.
+NEXT: she tests E1 → commit → E2 messages API + read_at migration.
+

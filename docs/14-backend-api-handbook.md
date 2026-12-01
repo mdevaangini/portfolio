@@ -608,7 +608,7 @@ erDiagram
 | `POST …/comments` | `posts`, `comments` (parent check, counts for the rate limits) | `comments` (INSERT, PENDING) |
 | `/api/admin/comments…` | `comments` + `posts` | `comments` (status, approved_at, deleted_at; my reply INSERT) |
 
-Also: `npm run seed` refills `projects`, `experiences`, `skill_groups`, `skills` (never messages or blog tables); `npm run create-admin` writes `users` (and clears `refresh_tokens` on a reset).
+Also: `npm run seed` refills `projects`, `experiences`, `skill_groups`, `skills` (never messages or blog tables), and **only on a local database**: it refuses any other host (`lib/local-database.ts`), so the live data edited in the admin can't be wiped; `npm run create-admin` writes `users` (and clears `refresh_tokens` on a reset).
 
 ### 6.3 From request to row and back
 - **Names:** the database uses `snake_case` (`cover_image_url`), the API and Angular use `camelCase` (`coverImageUrl`). Prisma converts with `@map` / `@@map` in the schema.

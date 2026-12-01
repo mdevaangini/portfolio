@@ -249,6 +249,12 @@ PUT = replace everything; PATCH = change just these parts. **Save never publishe
 
 **Interview line:** *"One editor serves create and edit; the route tells it which. No id → POST the full form; an id → PATCH only the dirty fields. The API validates create with the full schema and update with its `.partial()`."*
 
+### Editor E1: what is `seed.ts` for, and why does it now refuse the live database?
+- **`seed.ts` = starting data written in code** (the `projects`, `experiences`, `skillGroups` lists). `npm run seed` **copies** them **into** the database. The site never reads `seed.ts`: it always reads the **database** through the API.
+- **It deletes before it fills:** it clears projects, experience and skills, then refills them from the file (it doesn't "add").
+- **Changing content:** laptop → edit `seed.ts` + `npm run seed` (or the admin pages once built); **live site → only the admin pages** (E5 Skills, E7 Projects).
+- **Why the guard (E1):** once I edit live content in the admin, it exists only in Neon. Running the seed against Neon would wipe those edits and put back the old lists. So `prisma/seed.ts` now checks the database host first (`lib/local-database.ts`) and **refuses** anything that isn't `localhost`, before any query (nothing deleted, no connection needed).
+
 ### Admin badge: how do the top bar and the comments page share the pending count? (the easy version)
 **Problem:** the top bar ("Comments 3", in admin-layout) and the comments page are **neighbours**, not parent and child (the page sits in the `<router-outlet>`), so `input()`/`output()` can't connect them (those only work for a child placed inside its parent, like the comment form in C6). Approve on the page must still change 3 → 2 in the bar.
 **Solution: a shared whiteboard.** The **service** (`AdminCommentsService`, one for the whole app) holds a **signal**: `pendingCount`.

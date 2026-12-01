@@ -289,6 +289,7 @@ Admin features add guards before the routes: `routes.ts` → `checkOrigin` → `
 | `lib/jwt.ts` 🆕 | The badge machine: signs the access token (JWT, 15 min, stamped with `JWT_SECRET`) and checks it. Library `jose` |
 | `lib/refresh-token.ts` 🆕 | Makes the locker key (refresh token, a random string) and its fingerprint (stored in `refresh_tokens`) |
 | `lib/slug.ts` 🆕 | "Signals vs RxJS" → `signals-vs-rxjs`: a post's web address, made from its title |
+| `lib/local-database.ts` 🆕 | "Is this database on my laptop?": the seed refuses to run anywhere else, so live data edited in the admin can't be wiped |
 | `lib/visitor-id.ts` 🆕 | The anonymous `visitor_id` cookie (a random UUID, HttpOnly): "the same browser" without accounts, for reactions and comment rate limits |
 | `lib/validation.ts` 🆕 | `checkBody()`: runs a Zod schema → clean data, or one message per field (400) |
 | `scripts/create-admin.ts` 🆕 💻 | Creates or resets my admin login. The only way to make a user; there's no sign-up page |

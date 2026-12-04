@@ -1,0 +1,65 @@
+<!--
+  ABOUT THIS FILE: messages-page.html
+  Tabs (links: the tab is in the URL) → states → one card per message.
+  Message text is shown with {{ }} (plain text, escaped).
+-->
+<div class="head">
+  <h1>Messages</h1>
+</div>
+
+<nav class="tabs" aria-label="Messages">
+  <a class="tab" routerLink="/admin/messages" [class.tab--active]="current() === 'all'" [attr.aria-current]="current() === 'all' ? 'page' : null">
+    All
+    @if (counts(); as c) {
+      <span class="tab__count">{{ c.total }}</span>
+    }
+  </a>
+  <a
+    class="tab"
+    routerLink="/admin/messages"
+    [queryParams]="{ filter: 'unread' }"
+    [class.tab--active]="current() === 'unread'"
+    [attr.aria-current]="current() === 'unread' ? 'page' : null"
+  >
+    Unread
+    @if (counts(); as c) {
+      <span class="tab__count">{{ c.unread }}</span>
+    }
+  </a>
+</nav>
+
+@if (error()) {
+  <p class="form-error" role="alert">{{ error() }}</p>
+}
+
+@if (messages.isLoading() && !messages.hasValue()) {
+  <p class="state" role="status">Loading messages…</p>
+} @else if (messages.error()) {
+  <p class="form-error" role="alert">The messages couldn't be loaded. Is the API running?</p>
+} @else if (rows().length === 0) {
+  <p class="state">{{ current() === 'unread' ? 'All read. 🎉' : 'No messages yet.' }}</p>
+} @else {
+  <ol class="list">
+    @for (message of rows(); track message.id) {
+      <li class="card" [class.is-unread]="!message.readAt" [class.is-busy]="busyId() === message.id">
+        <div class="card__head">
+          @if (!message.readAt) {
+            <span class="new">New</span>
+          }
+          <span class="card__name">{{ message.name }}</span>
+          <a class="card__email" [href]="mailto(message)">{{ message.email }}</a>
+          <time class="card__date" [attr.datetime]="message.createdAt">{{ message.createdAt | date: 'd MMM y, HH:mm' }}</time>
+        </div>
+
+        <p class="card__text">{{ message.message }}</p>
+
+        <div class="card__actions">
+          <a class="btn btn--navy small" [href]="mailto(message)">Reply by email</a>
+          <button class="btn btn--outline small" type="button" [disabled]="busyId() === message.id" (click)="toggleRead(message)">
+            {{ message.readAt ? 'Mark as unread' : 'Mark as read' }}
+          </button>
+        </div>
+      </li>
+    }
+  </ol>
+}

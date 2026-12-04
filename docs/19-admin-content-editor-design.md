@@ -2,7 +2,7 @@
 
 [← Docs home](README.md)
 
-**Status:** 🚧 Building. E1 (seed guard) ✅ · E2 (Messages API + `read_at`) written.
+**Status:** 🚧 Building. E1 (seed guard) ✅ · E2 (Messages API + `read_at`) ✅ · E3 (Messages page + badge) written.
 
 Editing the portfolio's **Messages, Skills and Projects** from the admin area, instead of the database or the seed script. Same process as the comments feature ([18](18-comments-and-reactions-design.md)): decisions → design → small steps.
 

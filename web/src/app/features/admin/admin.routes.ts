@@ -9,6 +9,7 @@
 //       /admin/posts/5    → PostEditorPage (edit post 5)
 //       both editor routes ask before leaving with unsaved changes
 //       /admin/comments   → CommentsPage (the review queue; ?status=approved|rejected)
+//       /admin/messages   → MessagesPage (my inbox; ?filter=unread)
 // ──────────────────────────────────────────────────────────────────────
 
 import { Routes } from '@angular/router';
@@ -31,6 +32,11 @@ export const ADMIN_ROUTES: Routes = [
         path: 'posts',
         title: 'Posts · Admin',
         loadComponent: () => import('./posts-page/posts-page').then((m) => m.PostsPage),
+      },
+      {
+        path: 'messages',
+        title: 'Messages · Admin',
+        loadComponent: () => import('./messages-page/messages-page').then((m) => m.MessagesPage),
       },
       {
         path: 'comments',

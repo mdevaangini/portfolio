@@ -1075,5 +1075,14 @@ routes) mounted at /api/admin/messages; tests (2 × 401) → api 66.
 (Her Postman mistake: /api/admin/login → it's /api/auth/login; requireAdmin
 answers "Not logged in." first. Her screenshot showed a password → I
 advised changing the live one if it's the same.)
-NEXT: commit E2 → E3 messages page + badge.
+E2 committed e8631dd.
+E3 WRITTEN [ngc app+spec OK, sass OK; UNCONFIRMED]: features/admin/
+message.model.ts; admin-messages.service.ts (unreadCount signal,
+loadMessages(filter) httpResource, refreshUnreadCount, markRead/markUnread)
++ spec (1) → web npm test 14; messages-page (?filter from URL via input,
+tabs All/Unread with counts, cards: New pill + apricot left bar when
+unread, mailto link + "Reply by email" (subject "Re: your message on my
+portfolio"), date, text pre-line, Mark as read/unread with busyId, effect →
+unreadCount); route 'messages'; admin-layout "Messages" link + badge.
+NEXT: she tests E3 → commit → E4 skills API.
 

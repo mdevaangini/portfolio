@@ -8,6 +8,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '@core/auth/auth.service';
 import { AdminCommentsService } from '@features/admin/admin-comments.service';
+import { AdminMessagesService } from '@features/admin/admin-messages.service';
 
 @Component({
   selector: 'app-admin-layout',
@@ -22,10 +23,13 @@ export class AdminLayout {
 
   /** The pending-comments badge: a signal shared with the comments page (it updates it after each action). */
   protected readonly pendingCount = inject(AdminCommentsService).pendingCount;
+  /** The unread-messages badge (shared with the messages page). */
+  protected readonly unreadCount = inject(AdminMessagesService).unreadCount;
 
   constructor() {
     // When the admin area opens: ask once how many comments wait for review.
     inject(AdminCommentsService).refreshPendingCount();
+    inject(AdminMessagesService).refreshUnreadCount();
   }
 
   protected logout(): void {

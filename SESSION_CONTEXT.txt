@@ -1065,5 +1065,15 @@ E1 WRITTEN [tsc OK; UNCONFIRMED]: src/lib/local-database.ts
 (isLocalDatabase: hostname in localhost/127.0.0.1/::1; databaseHost for the
 message, never the password); prisma/seed.ts step 0 throws before any
 delete if not local; tests/local-database.test.ts (3) → api npm test 64.
-NEXT: she tests E1 → commit → E2 messages API + read_at migration.
+E1 committed c20e46d.
+E2 WRITTEN + tested by her in Postman (tsc OK after her migration
+20261201192502_messages_read_at): Message.readAt + @@index([readAt,
+createdAt]); modules/admin-messages (schema ?filter=all|unread; service
+listMessages {data, counts{unread,total}} newest first cap 200,
+setMessageRead via updateMany count; controller list / read / unread 204;
+routes) mounted at /api/admin/messages; tests (2 × 401) → api 66.
+(Her Postman mistake: /api/admin/login → it's /api/auth/login; requireAdmin
+answers "Not logged in." first. Her screenshot showed a password → I
+advised changing the live one if it's the same.)
+NEXT: commit E2 → E3 messages page + badge.
 

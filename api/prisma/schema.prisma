@@ -81,7 +81,11 @@ model Message {
   message   String   @db.VarChar(2000)
   /// Filled in by the database when the row is saved.
   createdAt DateTime @default(now()) @map("created_at")
+  /// When I read it in the admin. Empty = unread (Admin editor step E2).
+  readAt    DateTime? @map("read_at")
 
+  // "Newest first" and "unread, newest first" for the admin inbox.
+  @@index([readAt, createdAt])
   @@map("messages")
 }
 

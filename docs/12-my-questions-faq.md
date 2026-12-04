@@ -249,6 +249,9 @@ PUT = replace everything; PATCH = change just these parts. **Save never publishe
 
 **Interview line:** *"One editor serves create and edit; the route tells it which. No id → POST the full form; an id → PATCH only the dirty fields. The API validates create with the full schema and update with its `.partial()`."*
 
+### Postman: login to `/api/admin/login` answered "Not logged in."
+The login is **`POST /api/auth/login`**. Everything under **`/api/admin/…`** passes `requireAdmin` **first**, before the API even looks for the route, so an unknown admin address answers 401 "Not logged in." (not 404). After a successful `/api/auth/login`, Postman keeps the cookies, and `/api/admin/…` works. Never put real passwords in screenshots.
+
 ### Editor E1: what is `seed.ts` for, and why does it now refuse the live database?
 - **`seed.ts` = starting data written in code** (the `projects`, `experiences`, `skillGroups` lists). `npm run seed` **copies** them **into** the database. The site never reads `seed.ts`: it always reads the **database** through the API.
 - **It deletes before it fills:** it clears projects, experience and skills, then refills them from the file (it doesn't "add").
